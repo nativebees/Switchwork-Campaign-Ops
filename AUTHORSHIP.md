@@ -26,6 +26,12 @@ Sean has not yet reviewed or edited that copy. Anything he rewrites should be no
 
 Version 0.2 was built by Claude Code on 2026-11-30 from Sean's review of the hosted build. Sean set the direction: a clean welcome banner, Smart Reports as the grounding feature, progressive pages, a better mascot, subtle motion, a standing prompt box and visit analytics, with four reference sites for the visual feel. Claude Code wrote the welcome page, the synthetic Smart Report and its copy, the guide dock and its fifteen answers, and the redrawn Pip, using the frontend-design plugin's guidance. Two requests were not carried out as asked, and `DECISIONS.md` rows 33 and 34 say why: the Claude logo was not used, and the prompt box does not call Claude yet.
 
+## Switchyard station platform: integrated 2026-12-02
+
+Sean supplied the station platform scene as a finished handoff: the engraved plate and its layers, the arrival, palm, lantern and headlight motion, and a design review bar that compared the new plate with the junction engraving. Claude Code did not draw the artwork or write that motion.
+
+On 2026-12-02 Claude Code integrated the handoff into this repository in one session, at Sean's request and following the conventions of the Fieldwork build. It kept the seller routes, browser saves, connector and documents that the handoff left out. It replaced the review bar with controls on the artwork and an artwork choice in Workspace settings, added browser tests for the scene on the Pages build and moved deployment to a single workflow. `SWITCHYARD.md` lists those choices.
+
 ## Testing
 
 Automated tests were last run on 2026-11-30 in the build environment. The results are in `EVIDENCE.md`: 119 unit tests and 11 browser tests passing, including an axe-core accessibility check.

@@ -1,0 +1,82 @@
+.sy-platform-lights {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sy-switch-lantern {
+  animation: sy-switch-indication 4.8s linear -0.65s infinite;
+}
+
+.sy-headlight-ignite {
+  animation: sy-headlight-ignite 1.4s ease-out both;
+}
+
+.sy-locomotive-headlight {
+  animation: sy-headlight-warmth 8s ease-in-out infinite;
+}
+
+/* The switch has a long, readable lit indication followed by a fully dark interval. */
+@keyframes sy-switch-indication {
+  0%,
+  2%,
+  100% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.8;
+  }
+  8%,
+  50% {
+    opacity: 1;
+  }
+  54% {
+    opacity: 0.19;
+  }
+  58%,
+  99% {
+    opacity: 0;
+  }
+}
+
+@keyframes sy-headlight-ignite {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sy-headlight-warmth {
+  0%,
+  100% {
+    opacity: 0.84;
+  }
+  48% {
+    opacity: 1;
+  }
+  73% {
+    opacity: 0.95;
+  }
+}
+
+.sy-platform-paint[data-waiting-for-art='true'] .sy-switch-lantern,
+.sy-platform-paint[data-playing='false'] .sy-platform-lights g {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-platform-lights g {
+    animation: none;
+  }
+  .sy-switch-lantern {
+    opacity: 0.82;
+  }
+  .sy-locomotive-headlight {
+    opacity: 0.88;
+  }
+}

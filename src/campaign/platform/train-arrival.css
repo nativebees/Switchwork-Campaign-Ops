@@ -1,0 +1,55 @@
+/* This perspective is measured against the near rail and the four wheel contacts in the
+   1921 × 819 print. The side recedes along the rail. Its cab joins at native x=1420
+   and keeps its frontal proportions. Both transformations agree at that joint. */
+@property --sy-rail-distance {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.sy-platform-paint .sy-arrival-layers {
+  container-type: inline-size;
+  animation: sy-train-plate-handoff var(--sy-arrival-duration) linear both;
+}
+.sy-arrival-layers .sy-arrival-engine {
+  --sy-perspective-angle: calc(16deg * var(--sy-rail-distance));
+  transform-origin: -8.328996% 67.4701%;
+  animation: sy-train-roll-in var(--sy-arrival-duration) cubic-bezier(0.2, 0.3, 0.58, 1) both;
+  will-change: transform;
+}
+.sy-arrival-engine > img {
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+.sy-arrival-engine::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / 100% 100% no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1921 819'%3E%3Cdefs%3E%3Cfilter id='s' x='-5%25' y='-25%25' width='110%25' height='150%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%23232114' filter='url(%23s)'%3E%3Cpath opacity='.55' d='M600 611Q688 599 846 605L1744 670Q1813 683 1861 714L1869 725Q1850 730 1805 733L1470 714 1100 677 642 634Q606 626 600 611Z'/%3E%3Cpath opacity='.42' d='M630 614L1728 680 1834 711 1810 721 1475 707 1110 672 662 631Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.sy-arrival-engine.sy-arrival-side {
+  clip-path: inset(0 26.0354% 0 0);
+  transform: perspective(100cqw) rotateY(var(--sy-perspective-angle)) scaleX(calc(1 / cos(var(--sy-perspective-angle))));
+}
+.sy-arrival-engine.sy-arrival-cab {
+  clip-path: inset(0 0 0 73.8678%);
+  transform: scale(calc(1 / (1 + 0.8224883 * tan(var(--sy-perspective-angle)))));
+}
+@keyframes sy-train-roll-in {
+  from {
+    --sy-rail-distance: 1;
+  }
+  to {
+    --sy-rail-distance: 0;
+  }
+}
+@keyframes sy-train-plate-handoff {
+  0%,
+  97% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

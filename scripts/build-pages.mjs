@@ -1,4 +1,4 @@
-import { copyFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +8,17 @@ import { build } from 'vite';
 // can contain an unpublished seller preview and source ZIP in the same checkout.
 const root = fileURLToPath(new URL('../', import.meta.url));
 const outDir = join(root, 'dist-pages');
-const publicAssets = ['favicon.svg', 'campaign/mark.svg', 'campaign/junction.webp', 'campaign/review-desk-key-art.jpg'];
+const sceneLayers = ['platform', 'edge-plate', 'engine-mask', 'palm-sky', 'palm-station', 'palm-canopy', 'palm-signal'];
+const notices = (await readdir(join(root, 'public/notices'))).filter((name) => name.endsWith('.txt'));
+const publicAssets = [
+  'favicon.svg',
+  'campaign/mark.svg',
+  'campaign/junction.webp',
+  'campaign/review-desk-key-art.jpg',
+  ...sceneLayers.map((name) => 'campaign/' + name + '.webp'),
+  // Font and library licences ship with the site.
+  ...notices.map((name) => 'notices/' + name),
+];
 const publicDir = await mkdtemp(join(tmpdir(), 'switchyard-pages-'));
 
 try {

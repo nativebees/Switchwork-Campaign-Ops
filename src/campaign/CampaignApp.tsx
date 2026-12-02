@@ -37,6 +37,8 @@ import { Performance } from './Performance';
 import { blankCampaign, displayDate, routeHref, seedCampaigns, STORAGE_KEY } from './model';
 import { getReadiness } from './readiness';
 import { PRIMARY_ID, type Campaign } from './types';
+import { PlatformPlate, originalAlt } from './platform/PlatformPlate';
+import { ArtworkSetting, SceneControls, useScene } from './platform/PlatformScene';
 import './switchyard.css';
 
 const nav: { view: Destination; label: string; icon: LucideIcon }[] = [
@@ -151,6 +153,7 @@ export function CampaignApp({ hash }: { hash: string }) {
   const main = useRef<HTMLElement>(null);
   const previousHash = useRef(hash);
   const active = nav.find((n) => n.view === view)!;
+  const scene = useScene();
   const numDecisions = openDecisionCount(store.campaigns);
   useEffect(() => {
     setLastId(campaign.id);
@@ -342,10 +345,8 @@ export function CampaignApp({ hash }: { hash: string }) {
             <>
               <div className="sy-hero">
                 <div className="sy-hero-art">
-                  <img
-                    src={campaignAsset('campaign/junction.webp')}
-                    alt="An engraved railway junction with a terracotta locomotive and branching tracks."
-                  />
+                  <PlatformPlate hidden={scene.artwork === 'junction'} playing={scene.motionActive} />
+                  <img aria-hidden={scene.artwork === 'platform'} src={campaignAsset('campaign/junction.webp')} alt={originalAlt} />
                 </div>
                 <div className="sy-hero-copy">
                   <div className="sy-eyebrow">
@@ -361,6 +362,7 @@ export function CampaignApp({ hash }: { hash: string }) {
                     New request
                   </button>
                 </div>
+                <SceneControls />
               </div>
               <Control
                 campaigns={store.campaigns}
@@ -521,6 +523,7 @@ export function CampaignApp({ hash }: { hash: string }) {
                 </a>
               </>
             )}
+            <ArtworkSetting />
             <a href="#/studio">
               <PanelsTopLeft />
               Open seller studio

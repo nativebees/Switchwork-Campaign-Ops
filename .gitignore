@@ -13,6 +13,14 @@ public/handoff/
 # The unpublished reference is local to the handoff.
 private-reference/
 
+# Local environment files
+.env
+.env.*
+
+# The prebuilt snapshot and deployment prompt travel with a handoff ZIP, outside Git.
+preview/
+CLAUDE-CODE-PROMPT.txt
+
 # Public deployment build and generated private handoff files
 dist-pages/
 [Ff]ieldwork-preview.html

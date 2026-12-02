@@ -1,6 +1,6 @@
 # Switchyard
 
-Switchyard is Sean Gillespie’s independent portfolio prototype for campaign operations. The interview scenario follows a $40,000 field request for a US and German webinar. The control room opens on the three decisions that need an operator. The railway junction illustrates a practical feature of the product. One market can proceed while another waits for its reviewer.
+Switchyard is Sean Gillespie’s independent portfolio prototype for campaign operations. The interview scenario follows a $40,000 field request for a US and German webinar. The control room opens on the three decisions that need an operator. The artwork illustrates a practical feature of the product. One market can proceed while another waits for its reviewer.
 
 The editable starting point was the public React and TypeScript checkout of nativebees/Fieldwork-LMS at eb5fc8d. The supplied Fieldwork-preview.html contains the unpublished rendered seller experience. Its embedded styles, fonts and imagery informed the layout. Switchyard uses Claude-inspired warm paper, charcoal and terracotta, with sage for approvals. The full private handoff includes the supplied seller preview byte-for-byte. It opens from Workspace settings when using the offline handoff. The GitHub Pages build exposes the public seller studio instead. Unpublished Cursor source files were unavailable.
 
@@ -19,6 +19,19 @@ npm run dev -- --host 0.0.0.0
 ```
 
 Open http://localhost:5173/switchyard.html on the computer that runs Vite. The same workspace is available at /#/campaign/control. The original seller routes start at /#/ and /#/studio. The build uses a relative base for static hosting under a subdirectory. Private packaging uses private-reference/fieldwork-preview.html and writes local downloads to ignored handoff directories. For GitHub Pages, run npm run build:pages and deploy dist-pages/. The root opens Switchyard, and /#/studio opens the public seller studio.
+
+## The control room artwork
+
+The control room opens on a station platform. A copper streamliner arrives over 14.5 seconds, the switch lantern blinks, three palm crowns sway and the headlight warms after the stop. The original railway junction engraving remains available as a still alternative in Workspace settings.
+
+| Decision | Why |
+| --- | --- |
+| The scene's controls sit on the artwork: pause or play, replay the arrival, view at full size | Motion that starts by itself needs a pause control next to it. Putting the controls on the plate keeps the rest of the workspace free of anything that is about the illustration. |
+| The artwork choice is a preference in Workspace settings, saved in the browser | The handoff compared the two plates through a design review bar across the bottom of the app. A shipped workspace has no review bar, and the choice still has a home. A campaign reset leaves it alone. |
+| One scene clock for the visit | The arrival keeps its place across route changes and in the artwork viewer, so the enlarged plate matches the hero frame for frame. |
+| Reduced motion shows the parked train | The lantern is lit and the headlight is warm, with no movement. The motion control is disabled and says why. |
+| Campaign records keep saving in the browser | The handoff held state for one session only. The saved workspace, its storage fallback and the cross-tab check were already here and tested, so they stayed. |
+| The scene's source lives in `src/campaign/platform/` | The folder is named for what it draws. Its layers are in `public/campaign/`, and the Pages build copies only the files the site uses. |
 
 ## A 90-second interview walkthrough
 

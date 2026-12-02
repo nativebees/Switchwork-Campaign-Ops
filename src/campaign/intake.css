@@ -1,0 +1,244 @@
+.si-intake {
+  display: grid;
+  gap: 15px;
+  color: #242922;
+  font: 400 15px/1.45 var(--font-sans, 'Instrument Sans Variable', sans-serif);
+}
+.si-intake h3,
+.si-intake p {
+  margin: 0;
+}
+.si-head,
+.si-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.si-head {
+  justify-content: space-between;
+  gap: 14px;
+}
+.si-head h3 {
+  font: 450 30px/1.15 var(--font-serif, 'Newsreader Variable', Georgia, serif);
+}
+.si-meta,
+.si-fineprint,
+.si-evidence {
+  color: #5d6159;
+  font-size: 13px;
+}
+.si-meta {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dddcd4;
+}
+.si-meta span {
+  margin: 0 4px;
+}
+.si-fineprint {
+  font-size: 12px;
+}
+.si-eyebrow,
+.si-section-label {
+  display: block;
+  color: #6b5345;
+  font: 550 12px/1.5 var(--font-mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.si-section-label {
+  margin-bottom: 13px !important;
+}
+.si-count {
+  padding: 4px 9px;
+  border: 1px solid #d2bb9b;
+  border-radius: 5px;
+  color: #72511b;
+  background: #f8efdd;
+  font-size: 13px;
+}
+.si-count.ready {
+  color: #345542;
+  border-color: #b9c9b9;
+  background: #ebf2e9;
+}
+.si-surface {
+  padding: 16px;
+  border: 1px solid #dcdad2;
+  border-radius: 8px;
+  background: #fff;
+}
+.si-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px 20px;
+  align-items: start;
+}
+.si-intake label,
+.si-field {
+  min-width: 0;
+}
+.si-field,
+.si-priority > label {
+  display: grid;
+  gap: 5px;
+}
+.si-field > label:first-child,
+label.si-field,
+.si-priority label {
+  font-weight: 600;
+  font-size: 14px;
+}
+.si-intake input:not([type='checkbox']),
+.si-intake textarea,
+.si-intake select {
+  border-radius: 5px;
+  border: 1px solid #b9bcb4;
+  color: #242922;
+  background: #fff;
+  padding: 9px 10px;
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+}
+.si-intake textarea {
+  resize: vertical;
+  min-height: 65px;
+}
+.si-intake select {
+  appearance: auto;
+}
+.si-confirm,
+.si-markets label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.si-intake input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #435743;
+}
+.si-markets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 9px 0;
+}
+.si-details {
+  border: 1px solid #dcdad2;
+  border-radius: 7px;
+  padding: 0 13px;
+  background: #fff;
+}
+.si-details summary {
+  display: flex;
+  gap: 9px;
+  cursor: pointer;
+  align-items: center;
+  padding: 11px 0;
+  font-weight: 550;
+}
+.si-details summary span {
+  margin-left: auto;
+  color: #585c55;
+  font-weight: 400;
+  font-size: 13px;
+}
+.si-details summary::after {
+  content: '+';
+  font-size: 18px;
+  color: #586251;
+  margin-left: auto;
+}
+.si-details summary:has(span)::after {
+  margin-left: 0;
+}
+.si-details[open] summary::after {
+  content: '−';
+}
+.si-details[open] > :last-child {
+  padding-bottom: 15px;
+}
+.si-details blockquote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid #bd7353;
+  color: #44483f;
+}
+.si-priority,
+.si-decision,
+.si-claude,
+.si-import {
+  display: grid;
+  justify-items: start;
+  gap: 11px;
+}
+.si-decision {
+  padding-top: 12px;
+  border-top: 1px solid #dcdad2;
+}
+.si-import,
+.si-decision > label,
+.si-claude > label,
+.si-import > label,
+.si-import .si-surface {
+  width: 100%;
+}
+.si-claude .si-actions {
+  align-items: stretch;
+}
+.si-surface .si-actions {
+  margin-top: 14px;
+}
+.si-intake .si-alert,
+.si-message {
+  border-left: 3px solid #aa563a;
+  background: #f9eee8;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.si-message {
+  border-color: #789072;
+  background: #eef3ec;
+}
+.si-intake button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.si-intake .sy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid #b8bcb4;
+  border-radius: 6px;
+  background: #fff;
+  color: #303a32;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+}
+.si-intake .sy-button.primary {
+  background: #35483b;
+  color: #fff;
+  border-color: #35483b;
+}
+.si-intake .sy-button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+.si-intake :focus-visible {
+  outline: 2px solid #a65234;
+  outline-offset: 2px;
+}
+@media (max-width: 490px) {
+  .si-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .si-meta {
+    font-size: 12px;
+  }
+}

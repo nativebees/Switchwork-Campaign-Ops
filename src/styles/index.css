@@ -1,0 +1,433 @@
+@import 'tailwindcss';
+
+/*
+  Fieldwork design tokens.
+  Custom Fieldwork choices inspired by Claude's visual language. Not a claim to
+  reproduce official typography or site CSS. Contrast for every text pairing used
+  in the app is asserted in src/styles/tokens.test.ts.
+*/
+
+/* Bundled fonts (SIL Open Font License). Latin subsets only. No font CDN at runtime. */
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+}
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Surfaces */
+  --color-canvas: #faf9f5;
+  --color-paper: #ffffff;
+  --color-surface: #e8e6dc;
+  --color-surface-soft: #f3f1ea;
+
+  /* Ink */
+  --color-ink: #141413;
+  --color-ink-2: #5c5b57;
+  --color-ink-3: #6e6c66;
+
+  /* Rules and control borders */
+  --color-rule: #e5e2dc;
+  --color-rule-strong: #cfcbc2;
+  --color-control: #8f8c84;
+
+  /* Accents. The base hues are for marks and selected states only. */
+  --color-terracotta: #d97757;
+  --color-terracotta-deep: #a8482a;
+  --color-terracotta-wash: #fbeee8;
+  --color-sage: #788c5d;
+  --color-sage-deep: #4c6035;
+  --color-sage-wash: #eef2e7;
+  --color-ochre-deep: #7a5a12;
+  --color-ochre-wash: #f7efd9;
+
+  /* Chart palette. Fixed order, validated for colour-vision deficiency. */
+  --color-chart-focus: #d97757;
+  --color-chart-project: #3f74ad;
+  --color-chart-skill: #7a9a3e;
+  --color-chart-other: #b0aea5;
+  --color-chart-inactive: #e8e6dc;
+
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  --shadow-paper: 0 1px 0 rgb(20 20 19 / 0.04), 0 1px 2px rgb(20 20 19 / 0.04);
+  --shadow-lift: 0 8px 24px -8px rgb(20 20 19 / 0.22), 0 2px 6px rgb(20 20 19 / 0.08);
+  --shadow-drawer: -12px 0 32px -16px rgb(20 20 19 / 0.28);
+  --shadow-float: 0 22px 56px -22px rgb(20 20 19 / 0.28), 0 6px 16px -6px rgb(20 20 19 / 0.1);
+  --shadow-glow: 0 0 0 1px rgb(217 119 87 / 0.35), 0 12px 32px -12px rgb(217 119 87 / 0.45);
+
+  --ease-out-quiet: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-rise: rise 160ms var(--ease-out-quiet) both;
+  --animate-reveal: reveal 520ms var(--ease-out-quiet) both;
+  --animate-pop: pop 260ms var(--ease-out-quiet) both;
+  --animate-grow-x: grow-x 700ms var(--ease-out-quiet) both;
+  --animate-blink: blink 5.2s ease-in-out infinite;
+  --animate-breathe: breathe 4.6s ease-in-out infinite;
+  --animate-dot: dot 1.2s ease-in-out infinite;
+  --animate-dash: dash 900ms var(--ease-out-quiet) both;
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes blink {
+    0%,
+    46%,
+    50%,
+    100% {
+      transform: scaleY(1);
+    }
+    48% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes dot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.25;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes dash {
+    from {
+      stroke-dashoffset: var(--dash, 120);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  --animate-fade: fade 140ms ease-out both;
+  --animate-slide-in: slide-in 180ms var(--ease-out-quiet) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0.4;
+      transform: translateX(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    /* Faint paper grain. Static, inline, no network request. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .08 0 0 0 0 .07 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-feature-settings: 'kern', 'liga', 'calt';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  [role='button'],
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta-deep);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: #f1cfc0;
+    color: var(--color-ink);
+  }
+
+  textarea,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+  line-height: 1.12;
+}
+
+/* Small section label. Sentence case, so labels read as words and not as chrome. */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+  color: var(--color-ink-2);
+}
+
+/* Supporting detail: dates, counts, identifiers. */
+@utility meta {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-2);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility paper {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-paper);
+}
+
+/* Staggered entrance. Set --i on each child to delay it. */
+@utility reveal {
+  animation: var(--animate-reveal);
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* A soft terracotta wash behind hero areas. */
+@utility hero-glow {
+  background-image:
+    radial-gradient(60% 55% at 78% 8%, rgb(217 119 87 / 0.2), transparent 70%),
+    radial-gradient(45% 40% at 8% 0%, rgb(120 140 93 / 0.16), transparent 70%);
+}
+
+/* Small pill label that opens a section. */
+@utility badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-full);
+  background-color: var(--color-paper);
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--color-ink-2);
+}
+
+/* Cards that respond to the pointer. */
+@utility lift {
+  transition:
+    transform 180ms var(--ease-out-quiet),
+    box-shadow 180ms var(--ease-out-quiet),
+    border-color 180ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+/* Height animation for content that opens and closes. */
+@utility collapse-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms var(--ease-out-quiet);
+  &[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+  & > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@utility origin-bar {
+  transform-origin: left center;
+  animation: var(--animate-grow-x);
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+@utility field {
+  width: 100%;
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius-md);
+  padding: 8px 11px;
+  font-size: 14px;
+  line-height: 1.45;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+  &:hover {
+    border-color: var(--color-ink-2);
+  }
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-terracotta-deep);
+    box-shadow: 0 0 0 2px rgb(168 72 42 / 0.25);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--color-terracotta-deep);
+    background-color: var(--color-terracotta-wash);
+  }
+}
+
+/* Diagonal hatch marks a value that is unavailable. It is a data state, not decoration. */
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, var(--color-control) 0, var(--color-control) 1px, transparent 1px, transparent 4px);
+  background-color: var(--color-surface-soft);
+}
+
+/* A quieter hatch for chrome that marks simulated context. */
+@utility hatch-soft {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-rule-strong) 0,
+    var(--color-rule-strong) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  background-color: var(--color-surface-soft);
+}
+
+@utility scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule-strong) transparent;
+}

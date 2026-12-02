@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Switchyard · Regional readiness</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--color-background-primary, #faf9f5);
+        color: var(--color-text-primary, #262722);
+        font:
+          1rem/1.45 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 48rem;
+        padding: 1.25rem;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+      header strong {
+        letter-spacing: 0.015em;
+      }
+      h1 {
+        font:
+          normal 1.8rem/1.2 Georgia,
+          serif;
+        margin: 0.7rem 0 0;
+      }
+      #revision {
+        margin: 0.35rem 0 1.1rem;
+        font-size: 0.9rem;
+      }
+      article {
+        padding: 0.85rem 0;
+        border-top: 1px solid var(--color-border-primary, #c9c7bd);
+      }
+      h2 {
+        font-size: 1rem;
+        margin: 0;
+      }
+      .line {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      p {
+        margin: 0.3rem 0;
+      }
+      .state {
+        font:
+          600 0.85rem/1.4 system-ui,
+          sans-serif;
+        color: var(--color-text-secondary, #5d6057);
+      }
+      button {
+        font: inherit;
+        background: var(--color-background-primary, #fff);
+        border: 1px solid currentColor;
+        border-radius: 0.3rem;
+        padding: 0.45rem 0.7rem;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid #bf673c;
+        outline-offset: 3px;
+      }
+      #feedback:empty {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><strong>Switchyard</strong><span>Regional readiness</span></header>
+      <h1 id="campaign">Campaign snapshot</h1>
+      <p id="revision" role="status">Waiting for the selected campaign.</p>
+      <section id="markets" aria-label="Market decisions"></section>
+      <button id="studio" type="button" hidden>Open campaign studio</button>
+      <p id="feedback" role="status"></p>
+    </main>
+    <!-- APP_SCRIPT -->
+  </body>
+</html>
